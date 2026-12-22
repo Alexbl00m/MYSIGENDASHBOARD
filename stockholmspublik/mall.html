@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stockholmspublik 1976–2026</title>
+<meta name="claude:search" content="Interaktiv sida om publiksnitten för AIK, Djurgården och Hammarby 1976–2026. Besökaren drar i ett årsreglage och ser tre arenaläktare fyllas, jämför klubbarna i ett diagram och läser varje klubbs historia säsong för säsong. Mörk sida med läktare ritade som prickar i klubbfärger. Publikstatistik, publikliga, Allsvenskan.">
+<meta name="description" content="Så har publiken hos AIK, Djurgården och Hammarby vuxit och krympt, säsong för säsong sedan 1976.">
+<meta property="og:title" content="Stockholmspublik 1976–2026">
+<meta property="og:description" content="Så har publiken hos AIK, Djurgården och Hammarby vuxit och krympt, säsong för säsong sedan 1976.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1e1a24;--djup:#15121a;--yta:#2a2532;--linje:#443d4e;--ink:#f6f3f8;--dov:#bab2c4;--tom:#857b92;
+--aik:#f5c518;--djurgarden:#6db3f2;--hammarby:#2fb36b;--rubrik:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(4vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.djup{background:var(--djup)}
+h1,h2,h3{font-family:var(--rubrik);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:25px}
+p{margin:0;max-width:68ch}
+.ing{color:var(--dov);margin-top:10px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--djup);border-bottom:1px solid var(--linje);display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,16px)}
+nav a{flex:none;padding:10px 12px;min-height:44px;text-decoration:none;color:var(--dov);font-weight:500}
+nav a:first-child{padding-left:0;color:var(--ink);font:700 21px/24px var(--rubrik)}
+nav a:hover{color:var(--ink)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.hero{padding-top:clamp(22px,3vw,40px);padding-bottom:clamp(24px,3vw,40px)}
+.topp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px 40px;align-items:end}
+.laktare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,44px);margin-top:clamp(18px,3vw,34px)}
+.laktare svg{display:block;width:100%;height:auto}
+.laktare path{fill:none;stroke-linecap:round;stroke-width:.74}
+.laktare .stol{stroke:var(--tom);stroke-width:.42}
+.laktare .stor{font:700 clamp(34px,5vw,60px)/1 var(--rubrik);font-variant-numeric:tabular-nums;display:block;margin-top:10px}
+.laktare h2{font-size:clamp(20px,2.4vw,27px)}
+.laktare small{display:block;color:var(--dov);font-size:15px;line-height:1.4}
+.reglage{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:18px;align-items:center;margin-top:22px}
+.reglage output{font:700 clamp(38px,5vw,54px)/1 var(--rubrik);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+.fot{color:var(--dov);font-size:15px;margin-top:6px}
+button{font:500 16px/1.2 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--yta);border:1px solid var(--linje);border-radius:6px;min-height:44px;padding:9px 16px;cursor:pointer}
+button:hover{border-color:var(--dov)}
+button[aria-pressed=true]{background:var(--ink);color:var(--djup);border-color:var(--ink)}
+#spela{min-width:104px}
+
+.val{display:flex;flex-wrap:wrap;gap:12px 28px;margin-block:22px 14px}
+.val>div{display:flex;flex-wrap:wrap;gap:6px}
+.klubbknapp::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:var(--k);border:2px solid var(--k);vertical-align:-1px}
+.klubbknapp[aria-pressed=false]::before{background:none}
+.klubbknapp[aria-pressed=false]{color:var(--dov)}
+.diagram{position:relative;touch-action:pan-y}
+.diagram svg{display:block;width:100%;height:clamp(320px,42vw,480px)}
+.diagram text{fill:var(--dov);font:14px Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.diagram .namn{fill:var(--ink);font-weight:600;font-size:15px}
+#tips{position:absolute;top:8px;width:232px;max-width:80%;background:var(--djup);border:1px solid var(--linje);border-radius:6px;padding:10px 12px;font-size:15px;line-height:1.4;pointer-events:none}
+#tips b{font:700 22px/1.1 var(--rubrik)}
+#tips div{display:grid;grid-template-columns:12px 1fr auto;gap:0 8px;align-items:baseline;margin-top:5px}
+#tips i{width:10px;height:10px;border-radius:50%;background:var(--k)}
+#tips span{grid-column:2/4;color:var(--dov);font-size:14px}
+
+.tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:28px}
+.tre>div{border-top:1px solid var(--linje);padding-top:16px}
+.tre .stor,.vinst .stor{font:700 clamp(44px,5.4vw,66px)/1 var(--rubrik);font-variant-numeric:tabular-nums;display:block}
+.tre p{margin-top:8px}
+.prick{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--k);margin-right:9px}
+
+.rand{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;margin-top:26px;height:74px}
+.rand span{background:var(--k,transparent);border-radius:2px}
+.rand .ingen{border:1px dashed var(--linje)}
+.ar{display:flex;justify-content:space-between;color:var(--dov);font-size:15px;margin-top:6px}
+.vinst{display:flex;flex-wrap:wrap;gap:18px 56px;margin-top:22px}
+
+.klubbvy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 56px;margin-top:26px}
+.klubbvy ul{list-style:none;margin:0;padding:0}
+.klubbvy li{padding:12px 0;border-top:1px solid var(--linje);display:grid;grid-template-columns:62px 1fr;gap:4px 14px}
+.klubbvy li b{font:700 23px/1.2 var(--rubrik)}
+.epok{padding:11px 0}
+.epok p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;max-width:none}
+.epok small{color:var(--dov);font-size:15px}
+.stapel{height:22px;margin-top:5px}
+.stapel span{display:block;height:100%;background:var(--k);border-radius:0 4px 4px 0}
+.klubbvy h3{margin-bottom:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--linje);vertical-align:top}
+th{color:var(--dov);font-weight:500}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sasonger{max-height:560px;overflow:auto;margin-top:16px;border-block:1px solid var(--linje)}
+#sasonger table{min-width:800px}
+#sasonger th{position:sticky;top:0;background:var(--bg)}
+#sasonger td:last-child{min-width:240px}
+
+.fakta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:26px}
+.fakta p{margin-top:12px}.fakta table{margin-top:10px}
+.kalla{color:var(--dov);font-size:15px}
+.metod{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 56px;margin-top:22px}
+.metod ul{margin:0;padding-left:20px}.metod li{margin-bottom:9px;max-width:68ch}
+@media(max-width:760px){
+.topp,.klubbvy,.fakta,.metod{grid-template-columns:minmax(0,1fr)}
+.tre{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+.laktare{grid-template-columns:minmax(0,1fr);gap:16px}
+.laktare>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:end}
+.laktare svg{grid-column:2;grid-row:1}
+.laktare .stor{font-size:38px;margin-top:2px}
+.reglage{grid-template-columns:auto 1fr}.reglage input{grid-column:1/3}
+.rand{gap:1px}
+th,td{padding-right:10px}.fakta table{font-size:15px}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Sidans delar">
+<a href="#start">Stockholmspublik</a><a href="#kurvan">Kurvan</a><a href="#nu">Säsongen <span data-f="ar"></span></a><a href="#mest">Vem drog mest</a><a href="#klubbar">Klubbarna</a><a href="#fakta">Meriter</a><a href="#metod">Källor</a>
+</nav>
+<main>
+<section class="band djup hero" id="start">
+<div class="topp"><h1 id="titel"></h1><p class="ing" id="ingress"></p></div>
+<div class="laktare" id="laktare"></div>
+<div class="reglage"><button id="spela" type="button">Spela upp</button><output id="aret" for="ar"></output><input id="ar" type="range" aria-label="Säsong"></div>
+<p class="fot">En prick är 100 platser. Ifyllda prickar är publiken i snitt, de små grå är tomma platser.</p>
+</section>
+
+<section class="band" id="kurvan">
+<div><h2>Publiken säsong för säsong</h2>
+<p class="ing">Hemmamatcher i ligan. Ihåliga punkter är säsonger under högsta serien. Peka på diagrammet, eller använd piltangenterna, för att läsa ett år.</p></div>
+<div class="val"><div role="group" aria-label="Klubbar" id="v-klubb"></div>
+<div role="group" aria-label="Mått" id="v-matt"></div><div role="group" aria-label="Period" id="v-period"></div></div>
+<div class="diagram" id="diagram" tabindex="0" role="group" aria-label="Diagram över klubbarnas publik. Vänster- och högerpil byter säsong."><svg id="svg" aria-hidden="true"></svg><div id="tips" hidden aria-live="polite"></div></div>
+<p class="fot" id="kurvfot"></p>
+</section>
+
+<section class="band djup" id="nu">
+<div><h2>Så går det <span data-f="ar"></span></h2><p class="ing" id="nu-ing"></p></div>
+<div class="tre" id="nu-kort"></div>
+</section>
+
+<section class="band" id="mest">
+<div><h2>Vem drog mest folk?</h2><p class="ing">Klubben med högst publiksnitt av de tre, varje säsong, oavsett serie.</p></div>
+<div class="vinst" id="vinst"></div>
+<div class="rand" id="rand" role="img"></div>
+<div class="ar"><span data-f="forsta"></span><span>Luckan är 2020, utan publik</span><span data-f="ar"></span></div>
+</section>
+
+<section class="band djup" id="klubbar">
+<div><h2>Klubb för klubb</h2></div>
+<div class="val"><div role="group" aria-label="Välj klubb" id="v-vy"></div></div>
+<div class="klubbvy"><div><h3>Fem epoker</h3><div id="epoker"></div><p class="fot" id="epokfot"></p></div>
+<div><h3>Årtal att minnas</h3><ul id="minnen"></ul></div></div>
+</section>
+<section class="band" id="tabell">
+<div><h2 id="tabellrubrik"></h2></div>
+<div id="sasonger" tabindex="0" role="region" aria-labelledby="tabellrubrik"><table><thead><tr><th>Säsong</th><th>Serie</th><th class="r">Snitt</th><th class="r">Högsta</th><th class="r">Fyllnad</th><th>Arena</th><th>Notering</th></tr></thead><tbody id="rader"></tbody></table></div>
+</section>
+
+<section class="band djup" id="fakta">
+<div><h2>Meriter, derbyn och årskort</h2><p class="ing">Uppgifter till och med 2026 om inget annat anges.</p></div>
+<div class="fakta">
+<div><h3>Guld och säsonger</h3><table><thead><tr><th>Klubb</th><th class="r">SM-guld</th><th class="r">Allsvenska säsonger</th></tr></thead><tbody>
+<tr><td>AIK</td><td class="r">12</td><td class="r">98</td></tr><tr><td>Djurgården</td><td class="r">12</td><td class="r">71</td></tr><tr><td>Hammarby</td><td class="r">1</td><td class="r">58</td></tr></tbody></table>
+<p class="kalla">AIK har flest allsvenska säsonger av alla klubbar. Djurgårdens antal är uträknat: 69 till och med 2024, plus 2025 och 2026. Källor: <a href="https://fotbolldirekt.se/?p=8575">Fotbolldirekt</a>, <a href="https://rsssf.org/tablesz/zwedalltime.html">RSSSF</a>, <a href="https://sv.wikipedia.org/wiki/Hammarby_IF_Fotboll">Wikipedia</a></p></div>
+<div><h3>Maratontabellen</h3><table><thead><tr><th>Plats</th><th>Klubb</th><th class="r">Poäng</th></tr></thead><tbody>
+<tr><td>3</td><td>AIK</td><td class="r">3 657</td></tr><tr><td>6</td><td>Djurgården</td><td class="r">2 620</td></tr><tr><td>8</td><td>Hammarby</td><td class="r">1 875</td></tr></tbody></table>
+<p class="kalla">Till och med 2024, med tre poäng för seger. Malmö FF leder med 3 871. Källa: <a href="https://rsssf.org/tablesz/zwedalltime.html">RSSSF</a></p></div>
+<div><h3>Derbysegrar</h3><table><thead><tr><th>Möte</th><th class="r">Segrar</th></tr></thead><tbody>
+<tr><td>AIK mot Djurgården</td><td class="r">68–59</td></tr><tr><td>AIK mot Hammarby</td><td class="r">64–35</td></tr></tbody></table>
+<p class="kalla">Oavgjorda matcher är inte medräknade. Källa: <a href="https://www.tvfotboll.se/derby-statistik">tvfotboll.se</a></p></div>
+<div><h3>Årskort</h3><table><thead><tr><th>Säsong</th><th class="r">AIK</th><th class="r">Hammarby</th></tr></thead><tbody>
+<tr><td>2024</td><td class="r">17 118</td><td class="r">16 000</td></tr><tr><td>2025</td><td class="r">17 703</td><td class="r">16 000</td></tr><tr><td>2026</td><td class="r">över 17 500</td><td class="r">16 000</td></tr></tbody></table>
+<p class="kalla">Hammarby har ett tak på 16 000 och säljer slut varje år. Djurgårdens antal saknas i underlaget. Källor: Fotbollskanalen <a href="https://fotbollskanalen.se/allsvenskan/sa-manga-arskort-har-allsvenska-klubbarna-salt">2024</a> och <a href="https://www.fotbollskanalen.se/artiklar/allsvenskan/lista-sa-manga-arskort-har-din-allsvenska-klubb-salt">2025</a>, <a href="https://bollsvenskan.se/stark-arskortsforsaljning-infor-2026-flera-klubbar-nar-maxtaket/">Bollsvenskan 2026</a></p></div>
+</div>
+</section>
+
+<section class="band" id="metod">
+<div><h2>Så är siffrorna framtagna</h2></div>
+<div class="metod"><ul>
+<li>Bara hemmamatcher i ligan räknas. Cup, kval, SM-slutspel, Europaspel och damlagens matcher ingår inte.</li>
+<li>Fyllnadsgraden är snittet delat med arenans normala kapacitet, som är ungefärlig och har varierat med ombyggnader och ståplatser. För 1970- och 80-talen är den snarast överskattad.</li>
+<li>Djurgårdens och Hammarbys snitt kan överstiga 100 %, eftersom derbyn och toppmatcher flyttades till Råsunda.</li>
+<li>2013 bytte Djurgården och Hammarby arena mitt i säsongen, så fyllnadsgrad saknas det året.</li>
+<li>För AIK och Djurgården 1991 och 1992 avser snittet vårens allsvenska.</li>
+<li>2020 spelades utan publik och 2021 med restriktioner. Åren räknas inte in i epokerna.</li>
+<li>Högsta publik saknas för de flesta säsonger i lägre serier.</li>
+</ul>
+<div><h3>Källor</h3><p style="margin-top:10px">
+<a href="https://www.publikligan.se/">Publikligan</a><br>
+<a href="https://www.aikfotboll.se/historik/publiksnitt-ar-for-ar">AIK Fotboll: publiksnitt år för år</a><br>
+<a href="https://fotbolldirekt.se/allsvenskan/fd-special-93-ars-maktkamp-siffror-publikracet-mellan-aik-djurgarden-och-hammarby/">Fotbolldirekt: publiksnitt 1940–2017</a><br>
+<a href="https://stadiumdb.com/stadiums/swe/rasunda">StadiumDB: Råsunda</a><br>
+<a href="https://stadiumdb.com/stadiums/swe/stockholms_stadion">StadiumDB: Stockholms Stadion</a><br>
+<a href="https://stadiumdb.com/stadiums/swe/soderstadion">StadiumDB: Söderstadion</a><br>
+<a href="https://en.wikipedia.org/wiki/3Arena_(Stockholm)">Wikipedia: 3Arena</a><br>
+<a href="https://en.wikipedia.org/wiki/Nationalarenan">Wikipedia: Nationalarenan</a></p></div></div>
+</section>
+</main>
+<script>
+{
+const D = /*DATA*/;
+const K = ['aik', 'djurgarden', 'hammarby'];
+const NAMN = { aik: 'AIK', djurgarden: 'Djurgården', hammarby: 'Hammarby' };
+const HEL = 15, PANDEMI = [2020, 2021];
+const EPOK = {
+  aik: [['70-talets slut', 1976, 1979], ['Magra år', 1980, 1997], ['Uppsvinget', 1998, 2012], ['Friends Arena', 2013, 2019], ['Publikboomen', 2022, 9999]],
+  djurgarden: [['Allsvenskt 70-tal', 1976, 1981], ['Jojo-åren', 1982, 1999], ['Guldåren på Stadion', 2000, 2012], ['Tele2 Arena', 2014, 2019], ['Publiklyftet', 2022, 9999]],
+  hammarby: [['70- och 80-talet', 1976, 1988], ['Jojo-åren', 1989, 1997], ['Comeback och SM-guld', 1998, 2009], ['Superettan', 2010, 2012], ['Nya arenan', 2014, 9999]],
+};
+const MINNEN = {
+  aik: [1980, 1989, 1992, 1998, 2005, 2006, 2009, 2012, 2013, 2018, 2025],
+  djurgarden: [1985, 1989, 1990, 2002, 2003, 2005, 2013, 2019, 2025, 2026],
+  hammarby: [1982, 1988, 1992, 2001, 2003, 2009, 2013, 2014, 2015, 2018, 2022],
+};
+const $ = (i) => document.getElementById(i);
+const nb = '\u00a0';
+const f = (n) => n === null ? '–' : String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, nb);
+const pct = (d) => d.kap && d.snitt ? 100 * d.snitt / d.kap : null;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const medel = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+const år0 = D.aik[0].år, år1 = D.aik.at(-1).år;
+const rad = (k, å) => D[k][å - år0];
+const alla = D.aik.map((d) => d.år);
+const lugn = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pågår = K.some((k) => rad(k, år1).matcher < HEL);
+document.querySelectorAll('[data-f=ar]').forEach((e) => e.textContent = år1);
+document.querySelector('[data-f=forsta]').textContent = år0;
+
+// Rubriken räknas ur datan så att den stämmer även efter en uppdatering
+const summa = (å) => K.reduce((s, k) => s + rad(k, å).snitt, 0);
+const störst = alla.reduce((a, b) => summa(b) > summa(a) ? b : a);
+$('titel').textContent = störst === år1 ? `Stockholms ligapublik är den största på ${år1 - år0} år` : `Stockholms ligapublik var som störst ${störst}`;
+$('ingress').textContent = `AIK, Djurgården och Hammarby samlar ${f(summa(år1))} åskådare i snitt tillsammans ${år1}. ${år0} var siffran ${f(summa(år0))}. Dra i reglaget och se läktarna fyllas.`;
+
+// Läktarna: samma skala för alla, rad för rad uppåt
+const stolar = [];
+for (let r = 14; stolar.length < 520; r++) {
+  const n = Math.round(1.68 * r) | 1;
+  const radens = Array.from({ length: n }, (_, i) => { const v = -.84 + 1.68 * i / (n - 1); return [22 + r * Math.sin(v), 28.6 - r * Math.cos(v)]; });
+  stolar.push(...radens.sort((a, b) => Math.abs(a[0] - 22) - Math.abs(b[0] - 22)));
+}
+const prickar = (a, b) => stolar.slice(a, b).map(([x, y]) => `M${x.toFixed(2)} ${y.toFixed(2)}h.001`).join('');
+$('laktare').innerHTML = K.map((k) => `<div style="--k:var(--${k})"><svg viewBox="0 0 44 20" aria-hidden="true"><path class="stol"/><path class="folk" stroke="var(--${k})"/></svg><div><h2>${NAMN[k]}</h2><span class="stor"></span><small></small></div></div>`).join('');
+const reglage = $('ar');
+reglage.min = år0; reglage.max = år1; reglage.value = år1;
+const visaÅr = () => {
+  const å = +reglage.value;
+  $('aret').textContent = å;
+  K.forEach((k, i) => {
+    const d = rad(k, å), el = $('laktare').children[i], folk = Math.round(d.snitt / 100), p = pct(d);
+    el.querySelector('.folk').setAttribute('d', prickar(0, folk));
+    el.querySelector('.stol').setAttribute('d', prickar(folk, Math.round((d.kap || 0) / 100)));
+    el.querySelector('.stor').textContent = f(d.snitt);
+    el.querySelector('small').textContent = `${d.arena}${p ? `, ${Math.round(p)}${nb}% fullt` : ''}. ${d.serie}`;
+  });
+};
+let ur = 0;
+const stopp = () => { clearInterval(ur); ur = 0; $('spela').textContent = 'Spela upp'; };
+$('spela').onclick = () => {
+  if (ur) return stopp();
+  if (+reglage.value >= år1) reglage.value = år0;
+  visaÅr();
+  $('spela').textContent = 'Pausa';
+  ur = setInterval(() => { reglage.value = +reglage.value + 1; visaÅr(); if (+reglage.value >= år1) stopp(); }, lugn ? 900 : 320);
+};
+reglage.oninput = () => { stopp(); visaÅr(); };
+visaÅr();
+
+// Kurvan
+const S = { klubb: new Set(K), matt: 'snitt', från: år0 };
+const MÅTT = {
+  snitt: { t: 'Snitt', v: (d) => d.snitt || null, e: '', fot: 'Avbrottet är 2020, som spelades utan publik. 2021 hade restriktioner.' },
+  fyll: { t: 'Fyllnadsgrad', v: pct, e: nb + '%', fot: 'Snittet som andel av arenans normala kapacitet. Över 100 % betyder att matcher flyttades till en större arena. Avbrott: arenabytet 2013 och 2020 utan publik.' },
+  max: { t: 'Högsta match', v: (d) => d.max || null, e: '', fot: 'Säsongens största hemmapublik i ligan. Uppgift saknas för de flesta säsonger i lägre serier.' },
+};
+$('v-klubb').innerHTML = K.map((k) => `<button type="button" class="klubbknapp" style="--k:var(--${k})" data-v="${k}" aria-pressed="true">${NAMN[k]}</button>`).join('');
+$('v-matt').innerHTML = Object.entries(MÅTT).map(([m, o]) => `<button type="button" data-v="${m}" aria-pressed="${m === S.matt}">${o.t}</button>`).join('');
+$('v-period').innerHTML = [[år0, 'Alla år'], [2000, 'Från 2000'], [2014, 'Från 2014']].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === år0}">${t}</button>`).join('');
+const enval = (id, gör) => $(id).addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of $(id).children) x.setAttribute('aria-pressed', x === b);
+  gör(b.dataset.v);
+});
+enval('v-matt', (v) => { S.matt = v; rita(); });
+enval('v-period', (v) => { S.från = +v; rita(); });
+$('v-klubb').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = b.dataset.v;
+  if (S.klubb.has(k)) { if (S.klubb.size === 1) return; S.klubb.delete(k); } else S.klubb.add(k);
+  b.setAttribute('aria-pressed', S.klubb.has(k)); rita();
+};
+let G = null, markerat = null;
+const rita = () => {
+  const svg = $('svg'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const M = MÅTT[S.matt], ks = K.filter((k) => S.klubb.has(k)), år = alla.filter((å) => å >= S.från);
+  const smal = W < 560, m = { l: 56, r: smal ? 14 : 100, t: 16, b: 30 };
+  const topp = Math.max(...ks.flatMap((k) => år.map((å) => M.v(rad(k, å)) || 0)));
+  const steg = [10, 20, 25, 50, 5000, 10000, 20000].find((s) => s >= topp / 6.5);
+  const tak = Math.ceil(topp / steg) * steg;
+  const x = (å) => m.l + (å - år[0]) / (år1 - år[0]) * (W - m.l - m.r), y = (v) => H - m.b - v / tak * (H - m.t - m.b);
+  let s = '';
+  for (let v = 0; v <= tak; v += steg) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linje)" ${S.matt === 'fyll' && v === 100 ? 'style="stroke:var(--ink)"' : ''}/><text x="${m.l - 8}" y="${y(v) + 5}" text-anchor="end">${f(v)}${M.e}</text>`;
+  const hopp = [1, 2, 5, 10].find((h) => h * (x(år1) - x(år[0])) / (år.length - 1) > 46) || 10;
+  for (const å of år) if (å % hopp === 0) s += `<text x="${x(å)}" y="${H - 6}" text-anchor="middle">${å}</text>`;
+  s += `<line id="lod" y1="${m.t}" y2="${H - m.b}" stroke="var(--dov)" visibility="hidden"/>`;
+  for (const k of ks) {
+    let d = '', på = false;
+    for (const å of år) { const v = M.v(rad(k, å)); if (v === null) { på = false; continue; } d += `${på ? 'L' : 'M'}${x(å).toFixed(1)} ${y(v).toFixed(1)}`; på = true; }
+    s += `<path d="${d}" fill="none" stroke="var(--${k})" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    for (const å of år) { const r = rad(k, å), v = M.v(r); if (v !== null) s += `<circle cx="${x(å).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${smal ? 2.6 : 4}" stroke="var(--${k})" stroke-width="${smal ? 1.3 : 2}" fill="${r.serie === 'Allsvenskan' ? `var(--${k})` : 'var(--bg)'}"/>`; }
+  }
+  if (!smal) {
+    const et = ks.map((k) => ({ k, y: y(M.v(rad(k, år1)) || 0) })).sort((a, b) => a.y - b.y);
+    et.forEach((e, i) => { if (i) e.y = Math.max(e.y, et[i - 1].y + 19); });
+    s += et.map((e) => `<text class="namn" x="${W - m.r + 12}" y="${e.y + 5}">${NAMN[e.k]}</text>`).join('');
+  }
+  svg.innerHTML = s; $('kurvfot').textContent = M.fot;
+  G = { x, år, W, ks, M }; visaTips(null);
+};
+const visaTips = (å) => {
+  markerat = å; const t = $('tips'), lod = $('lod');
+  if (å === null) { t.hidden = true; lod?.setAttribute('visibility', 'hidden'); return; }
+  const px = G.x(å);
+  lod.setAttribute('x1', px); lod.setAttribute('x2', px); lod.setAttribute('visibility', 'visible');
+  t.innerHTML = `<b>${å}</b>` + G.ks.map((k) => ({ k, d: rad(k, å) })).sort((a, b) => (G.M.v(b.d) || 0) - (G.M.v(a.d) || 0))
+    .map(({ k, d }) => { const v = G.M.v(d); return `<div style="--k:var(--${k})"><i></i>${NAMN[k]}<strong class="num">${v === null ? (d.år === 2020 ? 'ingen publik' : 'saknas') : f(v) + G.M.e}</strong><span>${esc(d.serie)}, ${esc(d.arena)}</span></div>`; }).join('');
+  t.hidden = false;
+  const w = t.offsetWidth;
+  t.style.left = Math.max(0, px + 16 + w > G.W ? px - w - 16 : px + 16) + 'px';
+};
+const dia = $('diagram');
+const peka = (e) => {
+  const px = e.clientX - $('svg').getBoundingClientRect().left;
+  visaTips(G.år.reduce((a, b) => Math.abs(G.x(b) - px) < Math.abs(G.x(a) - px) ? b : a));
+};
+dia.addEventListener('pointermove', peka);
+dia.addEventListener('pointerdown', peka);
+dia.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') visaTips(null); });
+dia.addEventListener('blur', () => visaTips(null));
+dia.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') return visaTips(null);
+  const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!s) return;
+  e.preventDefault();
+  visaTips(markerat === null ? år1 : Math.min(år1, Math.max(G.år[0], markerat + s)));
+});
+const ro = new ResizeObserver(rita); ro.observe($('svg'));
+
+// Årets säsong
+const ordning = (n) => n === 1 ? 'Högsta' : n === 2 ? 'Näst högsta' : `${n}:${n === 3 || n % 10 > 2 || n > 10 ? 'e' : 'a'} högsta`;
+$('nu-ing').textContent = pågår
+  ? `Siffrorna är preliminära. De bygger på ${rad('aik', år1).matcher} av ${HEL} hemmamatcher per klubb. Den sista matchen är ännu inte inräknad.`
+  : `Slutliga siffror efter ${HEL} hemmamatcher per klubb.`;
+$('nu-kort').innerHTML = K.map((k) => {
+  const d = rad(k, år1), fg = rad(k, år1 - 1), diff = d.snitt - fg.snitt;
+  const rek = D[k].slice(0, -1).reduce((a, b) => b.snitt > a.snitt ? b : a);
+  const plats = 1 + D[k].filter((r) => r.snitt > d.snitt).length;
+  const krav = rek.snitt * HEL - d.snitt * d.matcher;
+  let t = `${ordning(plats)} snittet sedan ${år0}. `;
+  if (plats === 1) t += `Förra toppen var ${f(rek.snitt)}, ${rek.år}.`;
+  else if (d.matcher === HEL - 1 && krav <= d.kapMax) t += `Rekordet är ${f(rek.snitt)} från ${rek.år}. Det slås om den sista hemmamatchen drog fler än ungefär ${f(Math.round(krav / 100) * 100)}.`;
+  else t += `Rekordet är ${f(rek.snitt)} från ${rek.år}.`;
+  return `<div style="--k:var(--${k})"><h3><i class="prick"></i>${NAMN[k]}</h3><span class="stor">${f(d.snitt)}</span><strong>${diff >= 0 ? '+' : '−'}${f(Math.abs(diff))} mot ${år1 - 1}</strong><p>${t}</p><p>${d.arena} är ${Math.round(pct(d))}${nb}% full i snitt. Mest folk i en match: ${f(d.max)}.</p></div>`;
+}).join('');
+
+// Vem drog mest
+const etta = alla.map((å) => { const b = K.reduce((a, k) => rad(k, å).snitt > rad(a, å).snitt ? k : a); return { å, k: rad(b, å).snitt ? b : null }; });
+const antal = (k) => etta.filter((e) => e.k === k).length;
+$('rand').style.setProperty('--n', etta.length);
+$('rand').innerHTML = etta.map((e) => e.k ? `<span style="--k:var(--${e.k})" title="${e.å}: ${NAMN[e.k]}, ${f(rad(e.k, e.å).snitt)}"></span>` : `<span class="ingen" title="${e.å}: ingen publik"></span>`).join('');
+$('rand').setAttribute('aria-label', K.map((k) => `${NAMN[k]}: ${etta.filter((e) => e.k === k).map((e) => e.å).join(', ')}`).join('. '));
+$('vinst').innerHTML = [...K].sort((a, b) => antal(b) - antal(a)).map((k) => `<div style="--k:var(--${k})"><span class="stor">${antal(k)}</span><i class="prick"></i>${NAMN[k]}</div>`).join('');
+
+// Klubbvyn, delbar med #aik, #djurgarden och #hammarby
+$('v-vy').innerHTML = K.map((k) => `<button type="button" class="klubbknapp" style="--k:var(--${k})" data-v="${k}">${NAMN[k]}</button>`).join('');
+const eMax = Math.max(...K.flatMap((k) => D[k].map((d) => d.snitt)));
+const visaKlubb = (k) => {
+  for (const b of $('v-vy').children) b.setAttribute('aria-pressed', b.dataset.v === k);
+  $('epoker').style.setProperty('--k', `var(--${k})`);
+  $('epoker').innerHTML = EPOK[k].map(([namn, a, b]) => {
+    const r = D[k].filter((d) => d.år >= a && d.år <= b && !PANDEMI.includes(d.år)), sn = r.map((d) => d.snitt), g = medel(sn);
+    return `<div class="epok"><p><strong>${namn}</strong><strong class="num">${f(g)}</strong></p><div class="stapel"><span style="width:${100 * g / eMax}%"></span></div><small>${a}–${r.at(-1).år}, lägst ${f(Math.min(...sn))}, högst ${f(Math.max(...sn))}</small></div>`;
+  }).join('');
+  $('epokfot').textContent = `Medel av säsongssnitten. ${k === 'aik' ? '2020–2021' : 'Flyttåret 2013 och 2020–2021'} är inte medräknade.`;
+  $('minnen').innerHTML = MINNEN[k].map((å) => { const d = rad(k, å); return `<li><b>${å}</b><span>${esc(d.not)}. <span class="num" style="color:var(--dov)">Snitt ${f(d.snitt)}</span></span></li>`; }).join('');
+  $('tabellrubrik').textContent = `${NAMN[k]}, alla säsonger`;
+  $('rader').innerHTML = [...D[k]].reverse().map((d) => { const p = pct(d); return `<tr><td>${d.år}</td><td>${esc(d.serie)}</td><td class="r">${f(d.snitt)}</td><td class="r">${f(d.max)}</td><td class="r">${p ? Math.round(p) + nb + '%' : '–'}</td><td>${esc(d.arena)}</td><td>${esc(d.not)}</td></tr>`; }).join('');
+  $('sasonger').scrollTop = 0;
+};
+$('v-vy').onclick = (e) => { const b = e.target.closest('button'); if (b) { visaKlubb(b.dataset.v); try { history.replaceState(null, '', '#' + b.dataset.v); } catch {} } };
+const följHash = () => { const h = location.hash.slice(1); if (K.includes(h)) { visaKlubb(h); $('klubbar').scrollIntoView(); } };
+visaKlubb('aik'); följHash();
+addEventListener('hashchange', följHash);
+}
+</script>
+</body>
+</html>
