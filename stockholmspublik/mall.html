@@ -448,7 +448,7 @@ const mått = (från) => {
   return r;
 };
 const DOM = {
-  0: 'Historiskt är AIK störst. Klubben har flest allsvenska säsonger, flest poäng och flest cupsegrar. I SM-guld är det dött lopp mellan AIK och Djurgården, 12 var.',
+  0: 'Historiskt är AIK störst. Klubben har flest allsvenska säsonger, flest poäng och flest cupsegrar. I SM-guld är det dött lopp mellan AIK och Djurgården, 12 var. AIK är ensamt om att ha spelat gruppspel i Champions League, medan Djurgården har gått längst i en europacup.',
   [år0]: 'Sett över femtio år har AIK placerat sig högst, varit starkast i derbyna och störst på läktaren. Djurgården har lika många SM-guld och har gått längst i Europa.',
   2000: 'I modern tid är Djurgården mest framgångsrikt räknat i titlar, med flest SM-guld och cupsegrar och en semifinal i Europa. AIK har bättre snittplacering, bäst derbyfacit och störst publik.',
   [SENASTE]: 'Just nu är Hammarby det stabilaste topplaget, med tre raka andraplatser. Ingen av klubbarna har vunnit SM-guld eller cupen under perioden. Djurgården har gått längst i Europa och AIK har störst publik.',
@@ -538,12 +538,13 @@ const störstSeger = X.derbyn.reduce((a, d) => Math.abs(d[3] - d[4]) > Math.abs(
 $('derby-fot').textContent = `Största segern sedan ${år0}: ${NAMN[störstSeger[1]]}–${NAMN[störstSeger[2]]} ${störstSeger[3]}–${störstSeger[4]}, ${störstSeger[0]}. Slutspel, Mästerskapsserien, cupen och lägre serier ingår inte. För alla tävlingar sedan starten har källorna olika totalsiffror, men i alla har AIK vunnit flest möten mot båda rivalerna.`;
 
 // Europa
+const EUNOT = { aik: 'Enda Stockholmsklubben i Champions Leagues gruppspel: 1999/00 mot Barcelona, Arsenal och Fiorentina.' };
 const EU0 = 1955, EUn = år1 - EU0 + 1;
 $('europarader').innerHTML = K.map((k) => {
   const r = eu(k, 0), b = r.reduce((a, e) => e.v > a.v ? e : a);
-  return `<div class="eu" style="--k:var(--${k})"><div><h3>${NAMN[k]}</h3><p>${r.length} säsonger. Längst: ${b.n.toLowerCase()} i ${b.t} ${b.s}.</p></div><div class="staplar" style="--n:${EUn}" role="img" aria-label="${NAMN[k]}: ${r.length} säsonger i Europa">${Array.from({ length: EUn }, (_, i) => { const e = r.find((e) => +e.s.slice(0, 4) === EU0 + i); return e ? `<i style="--h:${100 * e.v / 9}" title="${e.s}: ${e.t}, ${e.n}"></i>` : '<b></b>'; }).join('')}</div><div class="ar"><span>${EU0}</span><span>${år1}</span></div></div>`;
+  return `<div class="eu" style="--k:var(--${k})"><div><h3>${NAMN[k]}</h3><p>${r.length} säsonger. Längst: ${b.n.toLowerCase()} i ${b.t} ${b.s}.${EUNOT[k] ? ' ' + EUNOT[k] : ''}</p></div><div class="staplar" style="--n:${EUn}" role="img" aria-label="${NAMN[k]}: ${r.length} säsonger i Europa">${Array.from({ length: EUn }, (_, i) => { const e = r.find((e) => +e.s.slice(0, 4) === EU0 + i); return e ? `<i style="--h:${100 * e.v / 9}" title="${e.s}: ${e.t}, ${e.n}"></i>` : '<b></b>'; }).join('')}</div><div class="ar"><span>${EU0}</span><span>${år1}</span></div></div>`;
 }).join('');
-$('europalista').querySelector('tbody').innerHTML = [...X.europa].sort((a, b) => b.s.localeCompare(a.s) || K.indexOf(a.k) - K.indexOf(b.k)).map((e) => `<tr><td>${e.s}</td><td>${NAMN[e.k]}</td><td>${e.t}</td><td>${e.n}</td><td>${e.n === 'Gruppspel' ? '–' : esc(e.av)}</td></tr>`).join('');
+$('europalista').querySelector('tbody').innerHTML = [...X.europa].sort((a, b) => b.s.localeCompare(a.s) || K.indexOf(a.k) - K.indexOf(b.k)).map((e) => `<tr><td>${e.s}</td><td>${NAMN[e.k]}</td><td>${e.t}</td><td>${e.n}</td><td>${e.n === 'Gruppspel' ? 'Fyra i grupp med ' : ''}${esc(e.av)}</td></tr>`).join('');
 
 // Årets säsong
 const ordning = (n) => n === 1 ? 'Högsta' : n === 2 ? 'Näst högsta' : `${n}:${n === 3 || n % 10 > 2 || n > 10 ? 'e' : 'a'} högsta`;
